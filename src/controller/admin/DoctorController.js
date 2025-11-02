@@ -1,4 +1,4 @@
-const moment = require("moment");
+const { uploadFileToS3FromBuffer } = require("../../config/FileUpload");
 const catchAsync = require("../../exception/catchAsync");
 const Doctor = require("../../model/Doctor");
 const dateQueryGenerator = require("../../utils/dateQueryGenerator");
@@ -8,6 +8,7 @@ const {
   getSingleDoctor,
 } = require("../../traits/doctor/DoctorService");
 
+let photo = '';
 exports.list = catchAsync(async (req, res) => {
   let filterOptions = req.query;
 
@@ -61,6 +62,7 @@ exports.create = catchAsync(async (req, res) => {
     about,
     status: "activated",
     phone,
+    photo,
     dialCode,
   });
   res.json({
@@ -101,6 +103,7 @@ exports.update = catchAsync(async (req, res) => {
     followupFeeUsd,
     about,
     phone,
+    photo,
     dialCode,
   });
   res.json({
@@ -141,5 +144,44 @@ exports.toggleStatus = catchAsync(async (req, res) => {
     data: {
       status: doctor.status,
     },
+  });
+});
+
+exports.uploadProfilePhoto = catchAsync(async (req, res, next) => {
+  let { user } = req;
+
+
+   var uploaded_file = req.files[0] ?? null;
+   if (!uploaded_file) {
+     throw new AppError("Attachment is required", 422);
+   }
+   let bufferData = uploaded_file?.buffer;
+   let extension = uploaded_file?.mimetype?.split("/")[1] ?? "png";
+   photo = await uploadFileToS3FromBuffer(
+     bufferData,
+     extension,
+     "doctor/profile"
+   ).then((data) => {
+     console.log("data", data);
+     return data?.Key ?? "";
+   });
+  // const { base64String, fileExtension } = req.body;
+  // let uploadInfo = await uploadFileToS3(
+  //   base64String,
+  //   fileExtension,
+  //   "admin/profile"
+  // ).catch((err) => {
+  //   console.log(err.message);
+  //   return next(new AppError(500, "Something went wrong"));
+  // });
+
+  // let photo = uploadInfo?.Key || "";
+  // await Doctor.findByIdAndUpdate(user._id, {
+  //   photo,
+  // });
+
+  res.status(200).json({
+    status: "success",
+    message: "Uploaded successfully",
   });
 });

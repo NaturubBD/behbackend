@@ -6,16 +6,18 @@ const simpleValidator = require("../simpleValidator");
 exports.create = catchAsync(async (req, res, next) => {
   let rules = {
     name: "required",
-    specialty: "required|mongoid",
-    hospital: "required|mongoid",
+    specialty: "required|mongoidarray",
+    hospital: "required|mongoidarray",
     experienceInYear: "required",
     bmdcCode: "required",
     gender: "required|in:male,female,other,none",
     consultationFee: "required|numeric",
+    consultationFeeUsd:"required|numeric",
     followupFee: "required|numeric",
     about: "required",
     phone: "required",
   };
+  console.log('specialty:', req.body.specialty);
 
   await simpleValidator(req.body, rules);
   let { phone } = req.body;
@@ -31,10 +33,11 @@ exports.update = catchAsync(async (req, res, next) => {
   let rules = {
     id: "required|mongoid",
     name: "required",
-    specialty: "required|mongoid",
-    hospital: "required|mongoid",
+    specialty: "required|mongoidarray",
+    hospital: "required|mongoidarray",
     experienceInYear: "required",
-    bmdcCode: "required",
+    bmdcCode: "required", 
+    consultationFeeUsd:"required|numeric",
     gender: "required|in:male,female,other,none",
     consultationFee: "required|numeric",
     followupFee: "required|numeric",

@@ -24,14 +24,19 @@ const userSchema = new Schema(
       type: String,
       default: null,
     },
-    specialty: {
-      type: mongoose.Types.ObjectId,
-      ref: "Specialty",
-    },
-    hospital: {
-      type: mongoose.Types.ObjectId,
-      ref: "Hospital",
-    },
+    specialty: [
+      {
+        type: mongoose.Types.ObjectId,
+        ref: "Specialty",
+      }
+    ],
+    hospital: [
+      {
+        type: mongoose.Types.ObjectId,
+        ref: "Hospital",
+      }
+    ],
+
     gender: {
       type: String,
       enum: ["male", "female", "other", "none"],
@@ -46,6 +51,10 @@ const userSchema = new Schema(
       default: null,
     },
     consultationFee: {
+      type: Number,
+      default: 0,
+    },
+     consultationFeeUsd: {
       type: Number,
       default: 0,
     },

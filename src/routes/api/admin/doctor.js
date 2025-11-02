@@ -7,6 +7,7 @@ doctorRouter.group("/doctor", (doctor) => {
   doctor.get("/", DoctorController.list);
   doctor.get("/:id", DoctorController.detail);
   doctor.post("/", doctorValidator.create, DoctorController.create);
+  doctor.post("/uploadProfilePhoto", DoctorController.uploadProfilePhoto);
   doctor.patch("/", doctorValidator.update, DoctorController.update);
   doctor.delete("/:id", doctorValidator.delete, DoctorController.delete);
   doctor.patch("/toggleStatus/:id", DoctorController.toggleStatus);
